@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotify - AI Caption Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Favicon could be added here -->
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="background-glow"></div>
+    <div class="background-glow"></div>
+
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>Quotify</h1>
+                <p class="subtitle">Instantly generate aesthetic captions & quotes for your vibe.</p>
+            </header>
+
+            <form method="POST">
+                <div class="input-group">
+                    <input type="text" name="mood" placeholder="e.g., dreamy, motivated, savage..."
+                        value="{{ mood if mood else '' }}" required autocomplete="off">
+                    <button type="submit">
+                        Generate
+                    </button>
+                    <!-- Icon could be added inside button -->
+                </div>
+            </form>
+
+            {% if quote %}
+            <div class="result-area">
+                <div class="quote-box">
+                    <div class="quote-text">{{ quote }}</div>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard(`{{ quote }}`)">
+                    Copy Text
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
